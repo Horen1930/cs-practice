@@ -55,3 +55,14 @@ def compare(cities):
     leader = first if difference > 0 else second
     return (f"Из городов {first} и {second} лидирует {leader}. "
             f"Разница: {abs(difference):.2f} ден. ед.")
+
+
+def city_share(rows, cities):
+    # Знаменатель — вся выручка города этой записи за период.
+    shares = []
+    for row in rows:
+        share = 100 * row["revenue"] / cities[row["City"]]
+        shares.append(share)
+    return ["", "Доля продажи в выручке своего города",
+            f"Средняя доля по всем строкам: {sum(shares) / len(shares):.3f} %",
+            f"Максимальная доля: {max(shares):.3f} %"]
