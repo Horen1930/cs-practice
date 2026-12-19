@@ -66,3 +66,19 @@ def city_share(rows, cities):
     return ["", "Доля продажи в выручке своего города",
             f"Средняя доля по всем строкам: {sum(shares) / len(shares):.3f} %",
             f"Максимальная доля: {max(shares):.3f} %"]
+
+
+def numpy_analysis(rows):
+    values = np.array([row["Unit price"] for row in rows])
+    # Маска оставляет только цены строго выше среднего.
+    above_average = values[values > values.mean()]
+    table = np.array([[row["Unit price"], row["Quantity"]] for row in rows])
+    # shape показывает длину вектора или число строк и столбцов.
+    return ["", "РЕЗУЛЬТАТЫ NUMPY",
+            f"Форма массива цен: {values.shape}",
+            f"Средняя цена: {values.mean():.5f} ден. ед.",
+            f"Максимальная цена: {values.max():.2f} ден. ед.",
+            f"Цен выше среднего: {len(above_average)}",
+            f"Форма таблицы: {table.shape}",
+            "Первые три строки (цена в ден. ед., количество в шт.):",
+            str(table[:3, :2])]
