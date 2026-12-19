@@ -26,3 +26,32 @@ def summary(rows):
         f"Продано: {quantity} шт.",
         f"Выручка до налога: {total:.2f} ден. ед."
     ]
+
+
+def group_totals(rows, field):
+    totals = {}
+    for row in rows:
+        key = row[field]
+        totals[key] = totals.get(key, 0) + row["revenue"]
+    return totals
+
+
+def describe(title, totals):
+    lines = ["", title + " (ден. ед.)"]
+    for key in sorted(totals):
+        lines.append(f"{key}: {totals[key]:.2f}")
+    best = max(totals, key=totals.get)
+    lines.append(f"Максимум — {best}: {totals[best]:.2f}")
+    return lines
+
+
+def compare(cities):
+    first, second = "Yangon", "Mandalay"
+    if first not in cities or second not in cities:
+        raise ValueError("Для сравнения нужны Yangon и Mandalay")
+    difference = round(cities[first] - cities[second], 2)
+    if difference == 0:
+        return f"{first} и {second}: выручка одинакова, разница 0."
+    leader = first if difference > 0 else second
+    return (f"Из городов {first} и {second} лидирует {leader}. "
+            f"Разница: {abs(difference):.2f} ден. ед.")
